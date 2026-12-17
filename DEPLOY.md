@@ -1,5 +1,19 @@
 # Single-server deployment
 
+## Render web service
+
+Use one **Node** web service at the repository root with Node 24. The build command is `npm ci --include=dev && npm run build` and the start command is `npm run start`. Set the health check path to `/ready`. The existing `npm install && npm run build` command also works.
+
+The server detects [Render's platform variables](https://render.com/docs/environment-variables), binds to `0.0.0.0` on its [assigned port](https://render.com/docs/web-services#port-binding), enables Secure cookies and checks both HTTP writes and WebSocket handshakes against the Render HTTPS URL. For a custom domain, set `APP_ORIGIN` to the exact public HTTPS origin. All players should use that origin.
+
+- **Guest games** work without a database. Sessions, online progress, purchases with virtual coins and rooms are temporary. Restarting, redeploying or spinning down the service clears them. Local practice is saved in the player's browser.
+- **Persistent games** require a PostgreSQL connection string in `DATABASE_URL`. Use the private connection URL when available. Set `REQUIRE_DATABASE=true` to prevent guest fallback if the variable is removed. Startup applies pending Prisma migrations before accepting connections. A configured database that fails to open or migrate stops startup.
+- **Account registration and recovery** also require `SMTP_URL` and `MAIL_FROM`. Existing registered users can still sign in if mail is disabled. Check [Render's free service restrictions](https://render.com/docs/free) before choosing mail delivery. Free web services block outbound ports 25, 465 and 587. Use a supported port and a sender verified with the provider.
+
+Keep credentials in service environment settings. Never commit a populated .env file. Local and Docker deployments retain their separate startup requirements.
+
+## Docker Compose
+
 Use a Linux host with Docker Engine and the Compose plugin. Node 24, Postgres 17, Redis 7 and Nginx images are selected for common AMD64/ARM64 systems. Verify the target architecture and dependencies before using this externally. Build and test in staging first.
 
 1. Route your domain to the server. Open TCP 80 and 443. Keep database, Redis and Node ports private. Obtain a TLS certificate and place the full chain and private key in certs/fullchain.pem and certs/privkey.pem. Restrict permissions, renew externally and reload Nginx after renewal.

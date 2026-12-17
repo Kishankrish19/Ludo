@@ -181,8 +181,14 @@ export default function Home() {
           <span>
             <strong>{u?.name || "Offline player"}</strong>
             <small>
-              Lv. {level(u?.xp || 0)}{" "}
-              <progress value={(u?.xp || 0) % 250} max={250} />
+              {u?.temporary ? (
+                "Temporary guest"
+              ) : (
+                <>
+                  Lv. {level(u?.xp || 0)}{" "}
+                  <progress value={(u?.xp || 0) % 250} max={250} />
+                </>
+              )}
             </small>
           </span>
         </button>

@@ -1,4 +1,8 @@
 import "dotenv/config";
+import { execFileSync } from "node:child_process";
+import { createRequire } from "node:module";
+import { dirname, resolve } from "node:path";
+import { deployment } from "./deployment";
 import { createServer } from "node:http";
 import express from "express";
 import helmet from "helmet";
@@ -8,24 +12,33 @@ import { realtime } from "./realtime";
 import { readiness } from "./store";
 import { fault } from "./ops";
 import { open, all, save, serial, close, sessions } from "./store";
-const dev = process.argv.includes("--dev"),
-  port = Number(process.env.PORT || 3000);
-const production = process.env.NODE_ENV === "production";
-if (
-  production &&
-  (!process.env.APP_ORIGIN?.startsWith("https://") ||
-    !process.env.MAIL_FROM ||
-    !process.env.DATABASE_URL ||
-    process.env.SECURE_COOKIE !== "true" ||
-    !process.env.SMTP_URL)
-)
-  throw Error(
-    "Production requires HTTPS APP_ORIGIN, MAIL_FROM, DATABASE_URL, SMTP_URL and SECURE_COOKIE=true",
+const runtime = deployment(process.env);
+const { production, port, host } = runtime;
+const dev = !production && process.argv.includes("--dev");
+if (runtime.temporary) {
+  process.env.LOCAL_DB = ":memory:";
+  console.warn(
+    "Render guest mode. Progress resets on restart. Set DATABASE_URL for persistent storage.",
+  );
+} else if (runtime.render) {
+  // Native Render services start via npm, bypassing the Docker migration command.
+  const require = createRequire(import.meta.url);
+  const prisma = resolve(
+    dirname(require.resolve("prisma/package.json")),
+    require("prisma/package.json").bin.prisma,
+  );
+  execFileSync(process.execPath, [prisma, "migrate", "deploy"], {
+    stdio: "inherit",
+  });
+}
+if (!runtime.emailEnabled)
+  console.warn(
+    "Registration and recovery disabled. Configure PostgreSQL, SMTP_URL and MAIL_FROM to enable email.",
   );
 const valid = (origin: string | undefined, host: string | undefined) =>
   !!origin &&
-  (process.env.APP_ORIGIN
-    ? origin === process.env.APP_ORIGIN
+  (runtime.origin
+    ? origin === runtime.origin
     : origin === "http://" + host || origin === "https://" + host);
 await open();
 await serial(() => {
@@ -46,7 +59,7 @@ const io = new Server(http, {
   allowRequest: (req, cb) =>
     cb(null, valid(req.headers.origin, req.headers.host)),
 });
-if (process.env.TRUST_PROXY === "1") app.set("trust proxy", 1);
+if (runtime.trustProxy) app.set("trust proxy", 1);
 app.use(
   helmet({
     crossOriginOpenerPolicy: false,
@@ -90,7 +103,7 @@ app.use(
     next();
   },
   express.json({ limit: "20kb" }),
-  api(io),
+  api(io, runtime),
 );
 if (dev) {
   const next = (await import("next")).default;
@@ -100,8 +113,15 @@ if (dev) {
   app.use((req, res) => handler(req, res));
 } else app.use(express.static("out"));
 const stop = realtime(io);
-http.listen(port, process.env.HOST || "127.0.0.1", () =>
-  console.log(JSON.stringify({ listening: port, dev })),
+http.listen(port, host, () =>
+  console.log(
+    JSON.stringify({
+      listening: port,
+      host,
+      dev,
+      temporary: runtime.temporary,
+    }),
+  ),
 );
 async function shutdown() {
   stop();

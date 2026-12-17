@@ -92,7 +92,8 @@ function issue(u: User, key: string, res: Response) {
     serialize("skies", value, {
       maxAge,
       httpOnly: true,
-      secure: process.env.SECURE_COOKIE === "true",
+      secure:
+        process.env.RENDER === "true" || process.env.SECURE_COOKIE === "true",
       sameSite: "strict",
       path: "/",
     }),
@@ -112,7 +113,10 @@ function challenge(u: User, purpose: string) {
         text: "Your single-use code (30 minutes)\n" + value,
       })
       .catch(() => console.error("Email delivery failed"));
-  } else if (process.env.NODE_ENV !== "production")
+  } else if (
+    process.env.NODE_ENV !== "production" &&
+    process.env.RENDER !== "true"
+  )
     console.log("Local email", purpose, u.email, value);
 }
 export async function auth(

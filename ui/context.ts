@@ -2,6 +2,8 @@ import { createContext, useContext } from "react";
 import type { Profile, Room, Send, Settings } from "../game/shared";
 import type { Socket } from "socket.io-client";
 export type Account = Profile & {
+  temporary: boolean;
+  emailEnabled: boolean;
   muted?: boolean;
   onlineCount: number;
   iceServers?: RTCIceServer[];

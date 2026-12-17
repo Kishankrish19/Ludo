@@ -331,6 +331,13 @@ export default function Rooms({
         </button>
       </form>
     );
+  if (mode === "Ranked" && u?.temporary)
+    return (
+      <p>
+        Ranked matches require saved accounts. This server is in guest mode. Try
+        Classic or create a room to play with friends.
+      </p>
+    );
   if (mode === "Ranked" && !u?.verified)
     return (
       <>
@@ -342,7 +349,11 @@ export default function Rooms({
           className="btn gold"
           onClick={() => open(u?.email ? "Verify Email" : "Account")}
         >
-          {u?.email ? "Verify Email" : "Sign in or register"}
+          {u?.email
+            ? "Verify Email"
+            : u?.emailEnabled
+              ? "Sign in or register"
+              : "Sign in"}
         </button>
       </>
     );

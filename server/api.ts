@@ -13,7 +13,10 @@ import { catalog } from "../game/shared";
 import { id, string, edit, cupInput } from "./schemas";
 import type { Server } from "socket.io";
 const router = Router();
-const api = (io: Server) => {
+const api = (
+  io: Server,
+  { temporary, emailEnabled }: { temporary: boolean; emailEnabled: boolean },
+) => {
   router.use((req, res, next) => {
     res.setHeader("Cache-Control", "no-store");
     next();
@@ -32,6 +35,15 @@ const api = (io: Server) => {
       const data = await serial(async () => {
         const u = identity(key);
         if (req.method === "POST" && path.startsWith("auth/")) {
+          if (
+            !emailEnabled &&
+            ["auth/register", "auth/resend", "auth/forgot"].includes(path)
+          ) {
+            status = 503;
+            throw Error(
+              "Account email is unavailable. You can still play as a guest.",
+            );
+          }
           const result = await auth(path.slice(5), d, key, res);
           if (u && !identity(key))
             io.sockets.sockets
@@ -59,6 +71,8 @@ const api = (io: Server) => {
           if (path === "me")
             return {
               ...self(u),
+              temporary,
+              emailEnabled,
               muted: !!u.muted,
               onlineCount: controllers.size,
               iceServers: voiceServers(me),

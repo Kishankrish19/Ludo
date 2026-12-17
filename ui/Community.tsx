@@ -162,7 +162,10 @@ export default function Community({ panel }: { panel: string }) {
           void account();
         }}
       >
-        {["login", "register"].includes(auth) && (
+        {u?.emailEnabled === false && (
+          <p>New accounts and password recovery are currently unavailable.</p>
+        )}
+        {u?.emailEnabled !== false && ["login", "register"].includes(auth) && (
           <Choice
             options={["Sign in", "Register"]}
             value={auth === "login" ? "Sign in" : "Register"}
@@ -233,12 +236,12 @@ export default function Community({ panel }: { panel: string }) {
             )[auth]
           }
         </button>
-        {auth === "login" && (
+        {auth === "login" && u?.emailEnabled !== false && (
           <button type="button" onClick={() => mode("forgot")}>
             Forgot password?
           </button>
         )}
-        {auth === "verify" && (
+        {auth === "verify" && u?.emailEnabled !== false && (
           <button
             type="button"
             onClick={async () => {
@@ -255,9 +258,14 @@ export default function Community({ panel }: { panel: string }) {
     return (
       <>
         <Stats p={u} />
-        {!u.email ? (
+        {u.temporary ? (
+          <p>
+            This server is in guest mode. Online progress, rooms and coins reset
+            when it restarts.
+          </p>
+        ) : !u.email ? (
           <button className="btn gold" onClick={() => open("Account")}>
-            Sign in or register
+            {u.emailEnabled ? "Sign in or register" : "Sign in"}
           </button>
         ) : !u.verified ? (
           <button className="btn" onClick={() => open("Verify Email")}>
