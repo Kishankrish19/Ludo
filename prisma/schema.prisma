@@ -1,0 +1,73 @@
+generator client {
+ provider = "prisma-client-js"
+}
+datasource db {
+ provider = "postgresql"
+ url = env("DATABASE_URL")
+}
+model Account {
+  id String @id
+  value Json
+  updated DateTime @default(now()) @updatedAt
+  @@index([updated])
+}
+model Session {
+  id String @id
+  value Json
+  updated DateTime @default(now()) @updatedAt
+  @@index([updated])
+}
+model Room {
+  id String @id
+  value Json
+  updated DateTime @default(now()) @updatedAt
+  @@index([updated])
+}
+model Tournament {
+  id String @id
+  value Json
+  updated DateTime @default(now()) @updatedAt
+  @@index([updated])
+}
+model Report {
+  id String @id
+  value Json
+  updated DateTime @default(now()) @updatedAt
+  @@index([updated])
+}
+model Config {
+  id String @id
+  value Json
+  updated DateTime @default(now()) @updatedAt
+  @@index([updated])
+}
+model Ticket {
+  id String @id
+  value Json
+  updated DateTime @default(now()) @updatedAt
+  @@index([updated])
+}
+model Match {
+  id String @id
+  value Json
+  updated DateTime @default(now()) @updatedAt
+  @@index([updated])
+}
+model GameEvent {
+  id String @id
+  value Json
+  updated DateTime @default(now()) @updatedAt
+  @@index([updated])
+}
+model Transfer {
+  id String @id
+  value Json
+  updated DateTime @default(now()) @updatedAt
+  @@index([updated])
+}
+model Audit {
+  id String @id
+  value Json
+  updated DateTime @default(now()) @updatedAt
+  @@index([updated])
+}

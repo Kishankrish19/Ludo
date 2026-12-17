@@ -1,0 +1,12 @@
+FROM node:24-bookworm-slim
+WORKDIR /app
+RUN apt-get update && apt-get install -y --no-install-recommends openssl ca-certificates
+COPY package*.json .npmrc ./
+COPY prisma prisma
+RUN npm ci --no-audit && npx prisma generate
+COPY game game
+COPY server server
+USER node
+ENV NODE_ENV=production
+CMD ["sh","-c","./node_modules/.bin/prisma migrate deploy && exec node --import tsx server/main.ts"]
+

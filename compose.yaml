@@ -1,0 +1,64 @@
+services:
+  database:
+    image: postgres:17-alpine
+    environment:
+      POSTGRES_DB: skies
+      POSTGRES_USER: skies
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?set a random alphanumeric password}
+    volumes:
+      - db:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD", "pg_isready", "-U", "skies"]
+      interval: 5s
+      retries: 15
+    restart: unless-stopped
+  redis:
+    image: redis:7-alpine
+    command: redis-server --appendonly yes
+    volumes:
+      - cache:/data
+    restart: unless-stopped
+  backend:
+    build:
+      context: .
+      dockerfile: Dockerfile.backend
+    environment:
+      HOST: 0.0.0.0
+      TRUST_PROXY: "1"
+      SECURE_COOKIE: "true"
+      APP_ORIGIN: ${APP_ORIGIN:?set HTTPS origin}
+      ADMIN_EMAIL: ${ADMIN_EMAIL}
+      MAIL_FROM: ${MAIL_FROM}
+      SMTP_URL: ${SMTP_URL:?set SMTP URL}
+      STUN_URL: ${STUN_URL:-}
+      TURN_URLS: ${TURN_URLS:-}
+      TURN_SECRET: ${TURN_SECRET:-}
+      DATABASE_URL: postgresql://skies:${POSTGRES_PASSWORD}@database:5432/skies?connection_limit=5
+      REDIS_URL: redis://redis:6379
+    healthcheck:
+      test: ["CMD","node","-e","fetch('http://127.0.0.1:3000/ready').then(r=>{if(!r.ok)process.exit(1)})"]
+      interval: 15s
+      retries: 10
+    depends_on:
+      database:
+        condition: service_healthy
+      redis:
+        condition: service_started
+    restart: unless-stopped
+  frontend:
+    build:
+      context: .
+      dockerfile: Dockerfile.frontend
+    ports:
+      - "80:80"
+      - "443:443"
+    volumes:
+      - ./certs:/etc/nginx/tls:ro
+    depends_on:
+      backend:
+        condition: service_healthy
+    restart: unless-stopped
+volumes:
+  db:
+  cache:
+

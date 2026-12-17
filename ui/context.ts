@@ -1,0 +1,40 @@
+import { createContext, useContext } from "react";
+import type { Profile, Room, Send, Settings } from "../game/shared";
+import type { Socket } from "socket.io-client";
+export type Account = Profile & {
+  muted?: boolean;
+  onlineCount: number;
+  iceServers?: RTCIceServer[];
+  settings: {
+    season: string;
+    announcement: string;
+    retired: string[];
+    hiddenBadges?: string[];
+    disabled: string[];
+    bonus: number;
+  };
+};
+export type State = {
+  count: number;
+  players: (n: number) => void;
+  message: string;
+  user: Account | null;
+  room: Room | null;
+  online: boolean;
+  ping: number;
+  now: number;
+  local: boolean;
+  settings: Settings;
+  update: (s: Settings) => void;
+  open: (s: string) => void;
+  toast: (s: string) => void;
+  send: Send;
+  api: (path: string, data?: any) => Promise<any>;
+  practice: (room: Room | null) => void;
+  socket: Socket | null;
+  refresh: () => Promise<void>;
+  connect: () => void;
+  join: (code: string) => void;
+};
+export const Context = createContext<State>(null!);
+export const useGame = () => useContext(Context);

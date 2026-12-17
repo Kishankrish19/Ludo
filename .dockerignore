@@ -1,0 +1,12 @@
+node_modules
+.next
+out
+tmp
+data
+.git
+.env
+*.log
+*.tsbuildinfo
+test-results
+certs
+

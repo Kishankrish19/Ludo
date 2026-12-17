@@ -1,0 +1,12 @@
+node_modules/
+.next/
+out/
+data/
+.env
+*.log
+*.tsbuildinfo
+test-results/
+playwright-report/
+tmp/
+
+certs/

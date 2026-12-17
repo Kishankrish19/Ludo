@@ -1,0 +1,766 @@
+/* Full-bleed island table and console */
+.world {
+  --bg: #071f46;
+  --surface: #0d3866;
+  --tile: #144b82;
+  --text: #fff;
+  --muted: #c3e1fb;
+  --accent: #8ee7ff;
+  --gold: #ffdd63;
+  --edge: #aceaff30;
+  --glass: linear-gradient(180deg, #17598ce8, #083768f2 83%);
+  --stroke: 1.5px solid #b7efff85;
+  --shadow: inset 0 2px 1px #fff2, 0 4px 0 #062855cc, 0 7px 16px #00234742;
+  background:
+    linear-gradient(#06385811, #052f5577),
+    url(/lagoon.webp) center / cover fixed;
+}
+.world:has(.island) {
+  background: url(/lagoon.webp) center / cover fixed;
+}
+.world.light {
+  --bg: #e3f4ff;
+  --surface: #f7fdff;
+  --tile: #d3ecff;
+  --accent: #0060b0;
+  --text: #052753;
+  --muted: #38516c;
+  --edge: #14459725;
+  --gold: #804300;
+}
+.island,
+.matchSea {
+  width: min(1580px, 100%);
+  margin: auto;
+  display: flex;
+  flex-direction: column;
+  min-height: 100svh;
+  min-height: 100dvh;
+  position: relative;
+  color: white;
+  isolation: isolate;
+  --muted: #d1ebff;
+  --text: white;
+  --gold: #ffde64;
+}
+.island,
+.matchSea {
+  padding: clamp(16px, 2.6vh, 34px) 3.4vw;
+}
+.world:has(.island) .offline {
+  position: absolute;
+  left: 50%;
+  z-index: 5;
+  width: auto;
+  translate: -50% 0;
+  background: #0e356bdd;
+  border-radius: 0 0 18px 18px;
+  font-size: 13px;
+}
+.face {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: url(/faces.webp) 0 0/300% 300%;
+}
+.skyTools,
+.bottomRail,
+.crew,
+.roomShortcuts,
+.quickModes,
+.identity small,
+.dock {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.skyTools,
+.bottomRail {
+  position: relative;
+  z-index: 3;
+}
+.island :is(.coinbar, .icon, .identity, .roundHelp),
+.matchSea .icon,
+.crew,
+.dock,
+.roomShortcuts button,
+.gameTag,
+.island .bulletin,
+.rollDock,
+.playerCard {
+  border: var(--stroke);
+  background: var(--glass);
+  box-shadow: var(--shadow);
+  color: white;
+  text-shadow: 0 2px #09294f;
+}
+.island .tools,
+.matchSea .tools {
+  gap: 13px;
+}
+.island .tools .icon,
+.matchSea .icon,
+.roundHelp {
+  height: 50px;
+  width: 50px;
+  border-radius: 50%;
+  padding: 0;
+}
+.island .icon svg,
+.matchSea .icon svg,
+.roundHelp svg {
+  width: 24px;
+  height: 24px;
+  stroke-width: 2.6;
+}
+.island .coinbar {
+  height: 44px;
+  min-width: 104px;
+  border-radius: 30px;
+  font-size: 18px;
+  gap: 14px;
+  padding: 0 7px;
+}
+.island .coin {
+  width: 27px;
+  height: 27px;
+  font-size: 16px;
+}
+.island .coinbar svg {
+  display: block;
+  background: #35c86d;
+  width: 22px;
+  height: 22px;
+  box-shadow:
+    inset 0 2px 0 #fff6,
+    0 2px 0 #005848;
+}
+.identity {
+  border-radius: 40px;
+  padding: 3px 20px 3px 4px;
+  gap: 12px;
+  text-align: left;
+}
+.identity strong {
+  display: block;
+  line-height: 1.12;
+  max-width: 165px;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  overflow: hidden;
+  font-size: 16px;
+}
+.identity .avatar {
+  height: 49px;
+  width: 49px;
+}
+.identity small {
+  color: #ffdf69;
+  gap: 8px;
+  font-size: 13px;
+  margin-top: 4px;
+  line-height: 1.22;
+}
+.identity progress {
+  width: 83px;
+  height: 8px;
+  background: #001d45;
+  box-shadow: 0 1px 1px #fff3;
+}
+.identity progress::-webkit-progress-value {
+  background: #59df8a;
+}
+.island .bulletin {
+  text-align: center;
+  padding: 6px;
+  border-radius: 18px;
+  margin: 10px auto;
+}
+.launch {
+  display: grid;
+  grid-template-columns: 36% 60%;
+  gap: 4%;
+  align-items: center;
+  flex: 1;
+  width: min(92%, 1280px, 144vh);
+  margin: 10px auto 20px;
+}
+.launchpad {
+  display: flex;
+  flex-direction: column;
+  gap: clamp(14px, 2vh, 24px);
+  align-items: stretch;
+  filter: drop-shadow(0 12px 14px #00265540);
+}
+.wordmark {
+  width: 104%;
+  margin: 0 -2% 0;
+  filter: drop-shadow(0 5px 0 #082861) drop-shadow(0 7px 10px #07315f40);
+}
+.wordmark svg {
+  width: 100%;
+  height: auto;
+  overflow: visible;
+  display: block;
+}
+.crew {
+  border-radius: 30px;
+  padding: 6px;
+  gap: 3px;
+}
+.crew span {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  margin: 0 auto;
+  font-size: clamp(14px, 1.12vw, 18px);
+  font-weight: 900;
+}
+.crew button {
+  font: 600 clamp(17px, 1.5vw, 22px)/1 var(--font);
+  border-radius: 50%;
+  width: 10.4%;
+  aspect-ratio: 1;
+  color: #fff;
+  padding: 0;
+}
+.crew button[aria-pressed="true"] {
+  color: #503214;
+  text-shadow: 0 1px #fff7;
+  background: linear-gradient(#fff398, #ffd21a 65%, #ffaf08);
+  border: 2px solid #fff5af;
+  box-shadow:
+    0 2px #bc6a00,
+    0 2px 8px #071e47;
+}
+.crew button:hover {
+  background-color: #629ee0;
+}
+.action {
+  --hi: #8bfa42;
+  --mid: #34d043;
+  --lo: #12af4a;
+  --edge3: #057336;
+  --line3: #e2ffc2;
+  position: relative;
+  isolation: isolate;
+  border: 2px solid var(--line3);
+  border-radius: 23px;
+  min-height: clamp(59px, 8.1vh, 85px);
+  font: 600 clamp(22px, 2.1vw, 34px)/1.05 var(--font);
+  text-shadow:
+    0 3px var(--edge3),
+    0 2px 5px #04295966;
+  letter-spacing: 0.01em;
+  background: linear-gradient(var(--hi), var(--mid) 52%, var(--lo));
+  box-shadow:
+    0 6px var(--edge3),
+    0 8px 0 2px #0a3463,
+    inset 0 -3px #ffffff36,
+    inset 0 4px #ffffff35,
+    0 13px 17px #00306030;
+}
+.action:before {
+  content: "";
+  position: absolute;
+  inset: 4% 2% auto;
+  height: 46%;
+  background: linear-gradient(#fff2, transparent);
+  border-radius: 20px 20px 100% 30%;
+  z-index: -1;
+}
+.action > svg {
+  width: 1.15em;
+  height: 1.15em;
+  stroke-width: 2.6;
+  filter: drop-shadow(0 3px var(--edge3));
+}
+.action:not(.quickModes button) > svg:first-child {
+  position: absolute;
+  left: 6%;
+}
+.action:not(.quickModes button) > svg:last-child {
+  position: absolute;
+  right: 4%;
+  width: 0.95em;
+}
+.action.sea {
+  --hi: #51d7ff;
+  --mid: #168dfc;
+  --lo: #146bef;
+  --edge3: #1044b5;
+  --line3: #b7f9ff;
+}
+.action.mango {
+  --hi: #ffd94a;
+  --mid: #ffab0d;
+  --lo: #ff8110;
+  --edge3: #c94e00;
+  --line3: #fff0b4;
+}
+.action.berry {
+  --hi: #d699ff;
+  --mid: #9956fc;
+  --lo: #7729e4;
+  --edge3: #4d1ca2;
+  --line3: #efd4ff;
+}
+.quickModes {
+  gap: 14px;
+}
+.quickModes button {
+  flex: 1;
+  min-height: clamp(54px, 7vh, 76px);
+  font-size: clamp(16px, 1.38vw, 22px);
+  border-radius: 19px;
+  padding: 6px 2px;
+  gap: 6px;
+}
+.action:hover,
+.dock button:hover,
+.roomShortcuts button:hover {
+  transform: translateY(-3px);
+}
+.showcase {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 5px;
+  min-width: 0;
+}
+.floatBoard {
+  width: 103%;
+  filter: drop-shadow(0 23px 17px #09285573);
+  animation: levitate 5s ease-in-out infinite;
+}
+@keyframes levitate {
+  50% {
+    transform: translateY(-6px);
+  }
+}
+.roomShortcuts {
+  gap: 14px;
+  position: relative;
+}
+.roomShortcuts button {
+  padding: 12px 21px;
+  border-radius: 30px;
+  font-size: 16px;
+  font-weight: 900;
+}
+.roomShortcuts svg {
+  width: 20px;
+  height: 20px;
+  color: #ffdf52;
+  stroke-width: 3;
+}
+.bottomRail {
+  justify-content: space-between;
+}
+.dock {
+  gap: 0;
+  padding: 6px;
+  border-radius: 28px;
+  background: linear-gradient(#155689f7, #072b5afc);
+  border-width: 2px;
+}
+.dock button {
+  position: relative;
+  flex-direction: column;
+  gap: 5px;
+  padding: 6px 12px;
+  width: clamp(92px, 8.5vw, 140px);
+  font-weight: 900;
+  font-size: 14px;
+  line-height: 1.12;
+}
+.dock button:not(:first-child):before {
+  content: "";
+  position: absolute;
+  left: 0;
+  height: 63%;
+  top: 18%;
+  width: 1px;
+  background: #b7edff31;
+}
+.dock button svg {
+  height: 28px;
+  width: 28px;
+  stroke-width: 2.6;
+  filter: drop-shadow(0 3px #052654);
+}
+.island dialog,
+.matchSea dialog {
+  color: var(--text);
+}
+.world.light :is(.island, .matchSea) dialog {
+  --text: #052753;
+  --muted: #38516c;
+  --gold: #804300;
+}
+dialog {
+  border-radius: 26px;
+  border: 2px solid #a4def99c;
+}
+body:has(dialog[open]) .floatBoard {
+  animation-play-state: paused;
+}
+.btn.gold {
+  color: #3c2800;
+  border-color: #fff8bf;
+}
+.surface3 {
+  position: relative;
+  width: 100%;
+  isolation: isolate;
+  user-select: none;
+  touch-action: manipulation;
+}
+.surface3.lobby {
+  display: block;
+  margin: 0;
+  grid-template-columns: none;
+  padding: 0;
+}
+.surface3 canvas {
+  width: 100%;
+  height: 100%;
+  position: absolute;
+  inset: 0;
+  display: block;
+}
+.surface3 .fallback {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  translate: -50% -50%;
+  filter: drop-shadow(0 4px #ffc32d) drop-shadow(0 6px #084788);
+}
+.surface3.lobby.software {
+  transform: rotate(-8deg) scale(0.81);
+}
+.surface3.software:not(.lobby) .fallback {
+  max-height: 100%;
+}
+button.pawnHit {
+  position: absolute;
+  translate: -50% -50%;
+  aspect-ratio: 1;
+  padding: 0;
+  border-radius: 50%;
+  opacity: 1;
+  pointer-events: none;
+  container-type: inline-size;
+}
+.flatPawn {
+  width: 94%;
+  height: 94%;
+  background: radial-gradient(
+    circle at 32% 19%,
+    white,
+    var(--c) 25%,
+    var(--c) 57%,
+    #082a62
+  );
+  border-radius: 50%;
+  box-shadow:
+    0 2px #fff,
+    0 5px var(--c),
+    0 6px 5px #142557b0;
+}
+.pawnHit.selectable {
+  pointer-events: auto;
+  box-shadow:
+    0 0 0 3px #fff,
+    0 0 11px 5px gold;
+  z-index: 4;
+  animation: ready 1s infinite alternate;
+}
+.pawnHit.selectable:before {
+  content: "";
+  position: absolute;
+  inset: -12%;
+  min-width: 28px;
+  min-height: 28px;
+}
+.pawnHit small,
+.pawnHit b {
+  position: absolute;
+  font: 900 clamp(10px, 35cqw, 19px) "Nunito Variable";
+  color: white;
+  text-shadow: 0 1px 4px #000;
+}
+.pawnHit small {
+  background: #0b366a;
+  width: 46%;
+  min-width: 14px;
+  bottom: -15%;
+  right: -8%;
+  border: 1px solid #fff;
+  border-radius: 50%;
+}
+.trace,
+.comet {
+  position: absolute;
+  aspect-ratio: 1;
+  translate: -50% -50%;
+  pointer-events: none;
+}
+.trace:before {
+  content: "";
+  position: absolute;
+  inset: 29%;
+  border-radius: 50%;
+  background: currentColor;
+  box-shadow:
+    0 0 0 2px white,
+    0 2px 5px #163467;
+}
+.trace:last-of-type:before {
+  inset: 8%;
+}
+.comet {
+  color: gold;
+  animation: puff 0.8s both;
+}
+@keyframes puff {
+  to {
+    transform: translateY(-40px) scale(2);
+    opacity: 0;
+  }
+}
+@keyframes ready {
+  to {
+    box-shadow:
+      0 0 0 3px #fff,
+      0 0 18px 7px #fff827;
+  }
+}
+@media (max-width: 1060px) {
+  .launch {
+    width: 99%;
+    grid-template-columns: 39% 58%;
+    gap: 3%;
+  }
+  .action {
+    border-radius: 18px;
+    font-size: 22px;
+  }
+  .quickModes button {
+    font-size: 16px;
+  }
+  .crew span svg {
+    display: none;
+  }
+  .dock button {
+    width: 88px;
+    font-size: 13px;
+  }
+  .roomShortcuts button {
+    padding: 10px 16px;
+    font-size: 14px;
+  }
+}
+@media (max-width: 760px) and (orientation: portrait), (max-aspect-ratio: 4/5) {
+  .island {
+    padding: 12px 3% 14px;
+  }
+  .launch {
+    display: flex;
+    flex-direction: column;
+    position: relative;
+    justify-content: center;
+    gap: 8px;
+    margin: 10px auto 20px;
+    width: min(96%, 480px);
+  }
+  .launchpad {
+    display: contents;
+  }
+  .wordmark {
+    order: 0;
+    width: min(62%, 29vh);
+    margin: 0 auto -1vh;
+    z-index: 2;
+  }
+  .showcase {
+    order: 1;
+    width: min(90%, 40vh);
+    gap: 0;
+  }
+  .floatBoard {
+    width: 100%;
+  }
+  .roomShortcuts {
+    display: none;
+  }
+  .crew {
+    order: 2;
+    width: 100%;
+    padding: 4px;
+    margin-bottom: 2px;
+  }
+  .crew button {
+    width: min(11%, 4.3vh);
+  }
+  .crew span svg {
+    display: block;
+  }
+  .launchpad > .action {
+    order: 3;
+    width: 100%;
+    min-height: clamp(46px, 6.4vh, 65px);
+    font-size: 23px;
+    margin-bottom: 7px;
+  }
+  .quickModes {
+    order: 4;
+    width: 100%;
+    gap: 10px;
+  }
+  .quickModes button {
+    min-height: clamp(43px, 6vh, 59px);
+    font-size: 16px;
+    border-radius: 15px;
+  }
+  .skyTools .tools {
+    gap: 6px;
+  }
+  .island .tools .icon,
+  .island .coinbar {
+    height: 37px;
+    width: 37px;
+    font-size: 14px;
+  }
+  .island .tools .mute,
+  .bottomRail > .roundHelp,
+  .island .coinbar svg {
+    display: none;
+  }
+  .island .tools .icon svg {
+    height: 18px;
+    width: 18px;
+  }
+  .island .coinbar {
+    min-width: 58px;
+    width: auto;
+    gap: 5px;
+  }
+  .island .coin {
+    height: 19px;
+    width: 19px;
+  }
+  .identity {
+    padding: 3px 10px 3px 3px;
+    gap: 6px;
+  }
+  .identity .avatar {
+    width: 35px;
+    height: 35px;
+  }
+  .identity strong {
+    font-size: 12px;
+    max-width: 100px;
+  }
+  .identity small {
+    font-size: 10px;
+  }
+  .identity progress {
+    width: 53px;
+  }
+  .dock {
+    width: 100%;
+    padding: 4px 0;
+    border-radius: 20px;
+  }
+  .dock button {
+    font-size: clamp(8px, 2.39vw, 13px);
+    flex: 1;
+    min-width: 0;
+    padding: 5px 0;
+    gap: 5px;
+  }
+  .dock button svg {
+    width: 21px;
+    height: 21px;
+  }
+  .world:has(.island) .offline {
+    top: 63px;
+  }
+}
+@media (max-height: 600px) and (orientation: landscape) {
+  .island {
+    padding: 6px 3% 10px;
+  }
+  .island .tools .icon,
+  .island .identity .avatar,
+  .island .coinbar {
+    width: 31px;
+    height: 31px;
+  }
+  .identity small,
+  .bottomRail > .roundHelp {
+    display: none;
+  }
+  .identity strong {
+    font-size: 13px;
+  }
+  .launch {
+    width: min(92%, 166vh);
+    margin: 0 auto 12px;
+    gap: 5%;
+  }
+  .launchpad {
+    gap: 9px;
+  }
+  .wordmark {
+    width: 55%;
+    margin: auto;
+  }
+  .action,
+  .quickModes button {
+    min-height: 0;
+    padding: 5px 0;
+    font-size: 15px;
+    border-radius: 11px;
+    box-shadow:
+      0 3px var(--edge3),
+      0 4px #002041;
+  }
+  .quickModes button {
+    font-size: 11px;
+  }
+  .crew {
+    padding: 1px;
+  }
+  .crew button,
+  .crew span {
+    font-size: 12px;
+  }
+  .roomShortcuts button {
+    padding: 4px 10px;
+    font-size: 12px;
+  }
+  .roomShortcuts svg {
+    width: 14px;
+    height: 14px;
+  }
+  .floatBoard {
+    width: 84%;
+  }
+  .dock {
+    margin: auto;
+    padding: 2px;
+  }
+  .dock button {
+    width: 76px;
+    font-size: 10px;
+    gap: 2px;
+  }
+  .dock button svg {
+    height: 17px;
+    width: 17px;
+  }
+}

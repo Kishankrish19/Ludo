@@ -1,0 +1,842 @@
+.world:has(.matchSea) {
+  background:
+    linear-gradient(#00295249, #00215140),
+    url(/lagoon.webp) center / cover fixed;
+}
+.world.light:has(.matchSea) {
+  background: url(/lagoon.webp) center/cover fixed;
+}
+.matchSea {
+  --span: min(calc(100dvh - 191px), calc(100vw - 500px), 930px);
+  padding: 16px 2.5vw 21px;
+  justify-content: space-between;
+  gap: 8px;
+}
+.matchSea .skyTools {
+  height: 48px;
+}
+.gameTag {
+  gap: 14px;
+  align-items: center;
+  padding: 12px 17px;
+  font-size: 15px;
+  border-radius: 25px;
+}
+.gameTag span {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding-left: 14px;
+  border-left: 1px solid #fff4;
+}
+.matchSea .connection {
+  border-radius: 18px;
+  background: #082c56cc;
+  color: white;
+  padding: 5px 14px;
+  font-size: 13px;
+}
+.playing {
+  display: grid;
+  grid-template-columns: 1fr var(--span) 1fr;
+  gap: clamp(16px, 2.2vw, 44px);
+  align-items: center;
+  width: 100%;
+  margin: auto;
+}
+.stageWrap {
+  position: relative;
+  isolation: isolate;
+  filter: drop-shadow(0 16px 9px #03204770);
+}
+.teamLeft,
+.teamRight {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-around;
+  height: 96%;
+  gap: 14px;
+  align-items: end;
+  min-width: 0;
+}
+.teamRight {
+  align-items: start;
+}
+.playerCard {
+  width: min(98%, 217px);
+  padding: 13px 12px 13px 9px;
+  border-radius: 52px 23px 23px 52px;
+  position: relative;
+  justify-content: flex-start;
+  gap: 11px;
+  line-height: 1.2;
+  text-align: left;
+}
+.playerCard .avatar {
+  width: clamp(47px, 4.6vw, 70px);
+  height: clamp(47px, 4.6vw, 70px);
+  border: 3px solid var(--pc);
+  box-shadow: 0 0 0 2px white;
+}
+.cardCopy {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  gap: 3px;
+  flex: 1;
+}
+.cardCopy strong {
+  font-size: clamp(15px, 1.3vw, 20px);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-family: var(--font);
+  font-weight: 600;
+}
+.pcInfo {
+  color: #d1e8ff;
+  font-size: 13px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.pawnProgress {
+  display: flex;
+  gap: 4px;
+  align-items: center;
+  font-size: 12px;
+  color: white;
+}
+.pawnProgress i {
+  display: block;
+  background: #051d41;
+  border: 1.5px solid var(--pc);
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+}
+.pawnProgress .racing {
+  background: var(--pc);
+}
+.pawnProgress .arrived {
+  background: #ffde36;
+  box-shadow: 0 0 5px #ffd438;
+}
+.pawnProgress span {
+  margin-left: 3px;
+}
+.playerCard.onTurn {
+  border: 2px solid #fff6a0;
+  box-shadow:
+    0 0 0 3px #ffbc18,
+    0 0 26px 4px #ffcf3699,
+    0 9px #7240006e;
+}
+.onTurn .avatar {
+  animation: bob 1s ease-in-out alternate infinite;
+}
+.playerCard.retired {
+  filter: saturate(0.25);
+}
+.turnFlag {
+  position: absolute;
+  right: 10px;
+  top: -13px;
+  padding: 3px 11px;
+  border-radius: 20px;
+  background: #ffd23e;
+  color: #523106;
+  letter-spacing: 0.07em;
+  font-size: 11px;
+  font-weight: 1000;
+  text-shadow: none;
+}
+.inspect {
+  position: absolute;
+  top: 40%;
+  width: max-content;
+  max-width: 94%;
+  left: 50%;
+  translate: -50%;
+  padding: 16px;
+  z-index: 9;
+  border-radius: 20px;
+  background: #092d5afa;
+  color: #fff;
+  text-align: left;
+}
+.rollDock {
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  padding: 8px 9px 8px 15px;
+  gap: 16px;
+  border-radius: 45px;
+  min-height: 84px;
+  border: 2px solid #abdaff;
+}
+.hint {
+  width: 195px;
+  line-height: 1.1;
+}
+.hint strong {
+  display: block;
+  font: 600 21px var(--font);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.hint small {
+  font-size: 14px;
+  color: #e7f6ff;
+  line-height: 1.21;
+  margin-top: 4px;
+}
+.castDice {
+  width: 192px;
+  gap: 15px;
+  border-radius: 34px;
+  background: #00285391;
+  font: 600 22px var(--font);
+  color: #deebff;
+  min-height: 62px;
+  text-shadow: none;
+}
+.castDice:disabled {
+  opacity: 1;
+}
+.castDice.enabled {
+  background: linear-gradient(#fff685, #ffcb22 60%, #ffb315);
+  border: 2px solid #fff8a8;
+  color: #482608;
+  box-shadow:
+    0 4px #bf6211,
+    inset 0 3px #ffffce;
+}
+.timerBadge {
+  background: conic-gradient(var(--current) var(--rest), #032452 0);
+  border-radius: 50%;
+  width: 54px;
+  height: 54px;
+  display: grid;
+  place-items: center;
+  padding: 4px;
+}
+.timerBadge span {
+  border-radius: 50%;
+  background: #032958;
+  width: 100%;
+  height: 100%;
+  display: grid;
+  place-items: center;
+  font-size: 17px;
+  font-weight: 950;
+}
+.timerBadge.urgent {
+  --current: #ff6038;
+  color: #ffcb58;
+}
+.moveTray {
+  display: flex;
+  gap: 7px;
+  align-items: center;
+  padding: 3px 10px;
+}
+.moveTray button {
+  border-radius: 50%;
+  background: radial-gradient(at 30% 25%, #fff9, var(--current) 42%, #122851);
+  width: 41px;
+  height: 41px;
+  border: 2px solid white;
+  box-shadow: 0 3px #051438;
+  color: white;
+  text-shadow: 0 1px 3px #000;
+  font-size: 18px;
+}
+.diceSpace {
+  --d: 41px;
+  display: inline-block;
+  width: var(--d);
+  height: var(--d);
+  position: relative;
+  perspective: 300px;
+  filter: drop-shadow(0 4px 2px #421e1755);
+}
+.solidDie {
+  transform: rotateX(-10deg) rotateY(-13deg) rotateZ(-6deg);
+  transform-style: preserve-3d;
+  position: absolute;
+  inset: 0;
+}
+.solidDie .plane {
+  display: block;
+  position: absolute;
+  inset: 0;
+  backface-visibility: hidden;
+}
+.solidDie .die {
+  width: 100%;
+  height: 100%;
+  padding: 15%;
+  gap: 7%;
+  border-radius: 18%;
+  box-shadow:
+    inset -2px -3px 3px #c9d3e4,
+    inset 2px 2px 2px white;
+}
+.solidDie .side0 {
+  transform: translateZ(calc(var(--d) * 0.49));
+}
+.solidDie .side1 {
+  transform: rotateY(90deg) translateZ(calc(var(--d) * 0.49));
+}
+.solidDie .side2 {
+  transform: rotateX(90deg) translateZ(calc(var(--d) * 0.49));
+}
+.solidDie .side3 {
+  transform: rotateY(180deg) translateZ(calc(var(--d) * 0.49));
+}
+.solidDie .side4 {
+  transform: rotateX(-90deg) translateZ(calc(var(--d) * 0.49));
+}
+.solidDie .side5 {
+  transform: rotateY(-90deg) translateZ(calc(var(--d) * 0.49));
+}
+.solidDie .plane:not(.side0) .die {
+  background: #d8e1f2;
+}
+.solidDie.toss {
+  animation: tumble 0.53s ease-out both;
+}
+@keyframes tumble {
+  0% {
+    transform: rotateX(-10deg) rotateY(-13deg);
+  }
+  48% {
+    transform: translateY(-68px) rotateX(379deg) rotateY(237deg) rotateZ(55deg);
+  }
+  78% {
+    transform: translateY(4px) rotateX(690deg) rotateY(326deg);
+  }
+  89% {
+    transform: translateY(-8px) rotateX(720deg) rotateY(362deg);
+  }
+  100% {
+    transform: rotateX(710deg) rotateY(347deg) rotateZ(-6deg);
+  }
+}
+@media (min-width: 941px) and (max-height: 620px) {
+  .matchSea {
+    --span: min(calc(100dvh - 153px), calc(100vw - 448px));
+    padding: 7px 2vw 13px;
+  }
+  .playerCard {
+    padding: 5px 9px;
+  }
+  .rollDock {
+    min-height: 64px;
+    padding: 4px 8px;
+  }
+  .castDice {
+    min-height: 50px;
+  }
+  .diceSpace {
+    --d: 34px;
+  }
+}
+@media (max-width: 940px) and (orientation: portrait),
+  (max-aspect-ratio: 11/10) {
+  .matchSea {
+    --span: min(97vw, calc(100dvh - 325px));
+    padding: 12px 1.5vw 18px;
+  }
+  .matchSea .skyTools {
+    padding: 0 5px;
+  }
+  .playing {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+  .stageWrap {
+    width: var(--span);
+    min-width: min(330px, 95vw);
+  }
+  .teamLeft,
+  .teamRight {
+    flex-direction: row;
+    width: max(var(--span), 92%);
+    gap: 10px;
+    align-items: center;
+    justify-content: space-between;
+    height: auto;
+  }
+  .playerCard {
+    width: min(210px, 46vw);
+    padding: 6px 9px;
+    gap: 9px;
+  }
+  .playerCard .avatar {
+    width: 40px;
+    height: 40px;
+  }
+  .playerCard .pcInfo {
+    display: none;
+  }
+  .turnFlag {
+    font-size: 9px;
+    padding: 2px 6px;
+    top: -10px;
+    right: 4px;
+  }
+  .matchSea .icon {
+    width: 39px;
+    height: 39px;
+  }
+  .matchSea .tools {
+    gap: 7px;
+  }
+  .matchSea .icon svg {
+    width: 20px;
+    height: 20px;
+  }
+  .gameTag {
+    gap: 7px;
+    padding: 9px;
+    font-size: 13px;
+  }
+  .gameTag span {
+    gap: 3px;
+    padding-left: 7px;
+  }
+  .matchSea .connection {
+    display: none;
+  }
+  .many .playerCard {
+    flex-direction: column;
+    gap: 4px;
+    flex: 1;
+    border-radius: 17px;
+    padding: 5px 2px 4px;
+    max-width: 160px;
+    min-width: 0;
+    text-align: center;
+  }
+  .many .cardCopy {
+    width: 95%;
+    gap: 2px;
+  }
+  .many .cardCopy strong {
+    font-size: 13px;
+  }
+  .many .pawnProgress {
+    justify-content: center;
+    font-size: 9px;
+    gap: 2px;
+  }
+  .many .pawnProgress i {
+    width: 7px;
+    height: 7px;
+  }
+  .many .avatar {
+    width: 31px;
+    height: 31px;
+  }
+  .many .teamLeft,
+  .many .teamRight {
+    width: 96%;
+  }
+  .rollDock {
+    min-height: 68px;
+    gap: 9px;
+    padding: 7px 9px;
+  }
+  .timerBadge {
+    width: 43px;
+    height: 43px;
+  }
+  .timerBadge span {
+    font-size: 13px;
+  }
+  .hint {
+    width: min(38vw, 180px);
+  }
+  .hint strong {
+    font-size: 17px;
+  }
+  .hint small {
+    font-size: 12px;
+  }
+  .castDice {
+    font-size: 17px;
+    gap: 8px;
+    width: min(35vw, 148px);
+    min-height: 48px;
+  }
+  .moveTray {
+    padding: 2px;
+    gap: 4px;
+  }
+  .moveTray button {
+    width: 34px;
+    height: 34px;
+    font-size: 15px;
+  }
+  .diceSpace {
+    --d: 31px;
+  }
+  .rollDock:has(.moveTray) .timerBadge {
+    display: none;
+  }
+  .rollDock:has(.moveTray) .hint {
+    width: 25vw;
+  }
+  .matchSea .burst {
+    font-size: 18px;
+  }
+}
+@media (max-width: 540px) {
+  .matchSea .mute,
+  .gameTag span:nth-of-type(2) {
+    display: none;
+  }
+  .matchSea .rollDock:has(.moveTray) .hint small {
+    display: none;
+  }
+}
+@media (max-width: 940px) and (min-aspect-ratio: 11/10) and (orientation: landscape) {
+  .matchSea {
+    --span: min(58vw, calc(100dvh - 88px));
+    padding: 5px 1.5vw;
+    display: grid;
+    grid-template-columns: 1fr;
+    grid-template-rows: 31px 1fr 52px;
+    gap: 1px;
+  }
+  .matchSea .skyTools {
+    height: 30px;
+  }
+  .matchSea .icon {
+    width: 28px;
+    height: 28px;
+  }
+  .matchSea .icon svg {
+    width: 15px;
+    height: 15px;
+  }
+  .gameTag {
+    font-size: 11px;
+    padding: 4px 12px;
+  }
+  .matchSea .connection {
+    font-size: 10px;
+  }
+  .playing {
+    gap: 12px;
+  }
+  .teamLeft,
+  .teamRight {
+    gap: 8px;
+  }
+  .playerCard {
+    padding: 5px;
+    gap: 5px;
+    width: min(140px, 98%);
+    min-width: 0;
+  }
+  .playerCard .avatar {
+    width: 25px;
+    height: 25px;
+  }
+  .cardCopy strong {
+    font-size: 11px;
+  }
+  .pcInfo,
+  .turnFlag {
+    display: none;
+  }
+  .pawnProgress {
+    font-size: 9px;
+    gap: 2px;
+  }
+  .pawnProgress i {
+    width: 6px;
+    height: 6px;
+  }
+  .rollDock {
+    padding: 3px 8px;
+    min-height: 40px;
+    gap: 8px;
+  }
+  .hint {
+    width: 155px;
+  }
+  .hint strong {
+    font-size: 13px;
+  }
+  .hint small {
+    font-size: 10px;
+    margin: 0;
+  }
+  .castDice {
+    min-height: 35px;
+    font-size: 14px;
+    width: 110px;
+    gap: 6px;
+    padding: 2px;
+  }
+  .diceSpace {
+    --d: 24px;
+  }
+  .timerBadge {
+    width: 30px;
+    height: 30px;
+    padding: 2px;
+  }
+  .timerBadge span {
+    font-size: 10px;
+  }
+  .moveTray button {
+    width: 28px;
+    height: 28px;
+    font-size: 12px;
+  }
+}
+@media (max-height: 700px) and (orientation: portrait) {
+  .matchSea {
+    --span: min(94vw, calc(100dvh - 248px));
+    padding: 6px 1.5vw 12px;
+  }
+  .stageWrap {
+    min-width: 0;
+  }
+  .playing {
+    gap: 10px;
+  }
+  .many .avatar {
+    width: 22px;
+    height: 22px;
+  }
+  .many .cardCopy strong {
+    font-size: 11px;
+  }
+  .matchSea .skyTools {
+    height: 36px;
+  }
+  .rollDock {
+    min-height: 48px;
+  }
+}
+
+.nameRow {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+}
+.nameRow > .avatar {
+  width: 36px;
+  height: 36px;
+}
+.nameRow > span:nth-child(2) {
+  height: 32px;
+  width: 6px;
+  flex-shrink: 0;
+  border-radius: 8px;
+}
+.nameRow input {
+  margin: 0 !important;
+  padding: 9px 12px !important;
+}
+.playerCard:after {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  left: 43%;
+  right: 12%;
+  height: 4px;
+  background: var(--pc);
+  border-radius: 9px;
+}
+.matchSea .inspect {
+  max-width: 95%;
+  word-break: break-word;
+}
+.avatar i {
+  width: 8px;
+  height: 8px;
+}
+@media (max-width: 940px) and (orientation: portrait),
+  (max-aspect-ratio: 11/10) {
+  .many .playerCard:after {
+    left: 22%;
+    right: 22%;
+    height: 3px;
+  }
+  .rollDock:has(.moveTray) {
+    padding: 6px 12px;
+    gap: 8px;
+    max-width: 96vw;
+  }
+  .rollDock:has(.moveTray) .hint {
+    width: auto;
+    max-width: 35vw;
+    flex: 1;
+    min-width: 0;
+  }
+  .rollDock:has(.moveTray) .hint strong {
+    font-size: 15px;
+  }
+  .rollDock:has(.moveTray) .timerBadge {
+    display: grid;
+    width: 34px;
+    height: 34px;
+    flex-shrink: 0;
+    padding: 3px;
+  }
+  .moveTray {
+    gap: 3px;
+  }
+  .moveTray button {
+    width: 32px;
+    height: 32px;
+  }
+  .matchSea.many .teamLeft {
+    width: 100%;
+  }
+}
+@media (max-width: 440px) {
+  .rollDock:has(.moveTray) {
+    width: 96vw;
+  }
+  .rollDock:has(.moveTray) .trayDie {
+    margin-right: 8px;
+    display: flex;
+    align-items: center;
+  }
+}
+@media (max-width: 940px) and (min-aspect-ratio: 11/10) and (orientation: landscape) {
+  .matchSea {
+    --span: min(58vw, calc(100dvh - 103px));
+    grid-template-rows: 32px 1fr 50px;
+    padding-bottom: 10px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .island *,
+  .matchSea * {
+    animation: none !important;
+  }
+}
+
+.rollDock {
+  position: relative;
+}
+.powerButton {
+  position: absolute;
+  bottom: calc(100% + 9px);
+  left: 50%;
+  translate: -50%;
+  padding: 7px 18px;
+  background: linear-gradient(#af62ff, #5f23bd);
+  border: 2px solid #d5baff;
+  color: white;
+  border-radius: 20px;
+  white-space: nowrap;
+  box-shadow: 0 4px #291957;
+  z-index: 9;
+}
+@media (max-height: 680px) and (orientation: landscape) {
+  .powerButton {
+    bottom: 10%;
+    left: 100%;
+    translate: 5% 0;
+    padding: 4px 9px;
+    font-size: 13px;
+  }
+}
+
+.matchSea .skyTools .voiceLive {
+  background: #007f5d;
+  box-shadow: 0 0 0 3px #82ffd5;
+}
+.winnerBanner {
+  border-radius: 22px;
+  padding: 16px;
+  display: grid;
+  justify-items: center;
+  text-align: center;
+  background: radial-gradient(ellipse at top, #2192ce, #163374);
+  color: white;
+  box-shadow: inset 0 0 0 1px #78dfff66;
+}
+.winnerMedal {
+  display: grid;
+  place-items: center;
+  width: 72px;
+  height: 72px;
+  border-radius: 50%;
+  background: linear-gradient(#1553ab, #301572);
+  border: 3px solid #ffd74c;
+  box-shadow:
+    0 4px #b86f00,
+    0 9px 18px #14216e;
+  margin-bottom: 13px;
+}
+.winnerBanner h2 {
+  color: #fff9bf;
+  font-size: clamp(23px, 5vw, 35px);
+  overflow-wrap: anywhere;
+}
+
+@media (max-width: 360px) {
+  .rollDock:has(.moveTray button:nth-child(5)) .hint {
+    display: none;
+  }
+  .rollDock:has(.moveTray) {
+    justify-content: space-around;
+  }
+}
+.twinkle .solidDie.toss {
+  filter: drop-shadow(0 0 8px #65f3ff) drop-shadow(0 0 15px #ce8fff);
+}
+.matchSea .nova,
+.preview .nova {
+  color: white;
+  background: radial-gradient(#ac36ee, #390979);
+  box-shadow: 0 0 24px #b5faff;
+  border-radius: 20px;
+  padding: 10px 18px;
+  font-size: 24px;
+}
+.partyEmoji {
+  display: inline-block;
+  animation: partyBounce 0.7s infinite alternate ease-in-out;
+}
+@keyframes partyBounce {
+  from {
+    transform: rotate(-12deg) scale(0.85);
+  }
+  to {
+    transform: rotate(9deg) translateY(-5px) scale(1.2);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .partyEmoji {
+    animation: none;
+  }
+}
+.preview .profileLook {
+  font-size: 22px;
+  padding: 22px;
+  border-radius: 18px;
+  display: grid;
+  place-items: center;
+}
+.preview .profileLook .avatar {
+  height: 74px;
+  width: 74px;
+}
+.preview .solidDie.toss {
+  animation-iteration-count: infinite;
+  animation-duration: 1.7s;
+}
